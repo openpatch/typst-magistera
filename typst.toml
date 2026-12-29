@@ -1,0 +1,21 @@
+[package]
+name = "magistera"
+version = "0.1.0"
+compiler = "0.14.0"
+entrypoint = "lib.typ"
+authors = ["Mike Barkmin <mike@barkmin.eu>"]
+license = "MIT"
+description = "Write worksheets, exams, slides and letters for school"
+repository = "https://github.com/openpatch/typst-magistera"
+keywords = ["school", "teacher", "worksheet", "exam", "slides", "letter", "DIN 5008", "Schule", "Arbeitsblatt", "Klassenarbeit"]
+categories = ["layout", "components"]
+disciplines = ["education"]
+exclude = [
+  "examples",
+  "examples/**",
+  ".github",
+  ".github/*",
+  ".gitignore",
+  "*.pdf",
+  "**/*.pdf"
+]

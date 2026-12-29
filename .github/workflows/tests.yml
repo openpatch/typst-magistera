@@ -1,0 +1,36 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    name: Compile the examples (Typst ${{ matrix.typst }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # minimum version (typst.toml `compiler`) and the current one
+        typst: ["0.14.2", "latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: openpatch/typst-assessio
+          path: assessio
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: ${{ matrix.typst }}
+      # magistera imports @local/assessio
+      - name: Install assessio locally
+        run: |
+          data="${XDG_DATA_HOME:-$HOME/.local/share}/typst/packages/local"
+          mkdir -p "$data/assessio"
+          ln -s "$GITHUB_WORKSPACE/assessio" "$data/assessio/0.1.0"
+      - run: for f in examples/*.typ; do echo "$f"; typst compile --root . "$f" /tmp/out.pdf || exit 1; done
